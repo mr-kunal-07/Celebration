@@ -1,69 +1,65 @@
 import Image from "next/image";
+import Planner from "./planner";
+import Shop from "./shop";
+import ScrollReveal from "./scroll-reveal";
+
+const supplies = [
+  { title: "Balloons", image: "balloons", description: "Pastel mixes, foil shapes and balloon bouquets." },
+  { title: "Candles & toppers", image: "cake", description: "Number candles, sparklers and cake toppers." },
+  { title: "Party tableware", image: "table", description: "Coordinated plates, cups, napkins and table accents." },
+  { title: "Backdrops & fabrics", image: "baby", description: "Layered fabrics, garlands and photo backdrops in your event colours." },
+];
+
+function Brand() {
+  return <a className="brand" href="#top"><span aria-hidden="true">✳</span><strong>celebration<small>HOUSE</small></strong></a>;
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <ScrollReveal>
+      <header className="header">
+        <div className="shell header-inner">
+          <Brand />
+          <nav aria-label="Main navigation">
+            <a href="#shop">Shop products & décor</a>
+            <a href="#supplies">Décor details</a>
+          </nav>
+          <a className="button button-small" href="#plan">Plan a party <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+      <main>
+        <section className="hero shell" aria-labelledby="hero-heading">
+          <div className="hero-copy">
+            <p className="eyebrow">EVENT DECORATION & STYLING</p>
+            <h1 id="hero-heading">Make it a <em>celebration.</em></h1>
+            <p>From balloon arches at home to candlelit terrace setups, Celebration House styles birthdays, baby showers and milestones around your occasion.</p>
+            <div className="actions">
+              <a className="button" href="#shop">Explore the shop <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href="#plan">Plan your event <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div className="hero-photo">
+            <Image src="/celebration/hero.webp" alt="Peach and red balloon arch surrounding a birthday cake" fill preload sizes="(max-width: 760px) 100vw, 52vw" />
+          </div>
+        </section>
+        <Shop />
+        <section className="shell section" id="supplies">
+          <div className="section-heading" data-scroll-reveal><p className="eyebrow">DÉCOR DETAILS</p><h2>Make the setup your own</h2><p>Choose the colours, finishes and details for your occasion.</p></div>
+          <div className="supply-grid">
+            {supplies.map((item) => <article className="supply" data-scroll-reveal key={item.title}>
+              <div className="card-photo"><Image src={`/celebration/${item.image}.webp`} alt="" fill sizes="(max-width: 760px) 48vw, 25vw" /></div>
+              <h3>{item.title}</h3><p>{item.description}</p>
+            </article>)}
+          </div>
+        </section>
+        <section className="shell section" id="plan">
+          <div className="planning" data-scroll-reveal>
+            <div><p className="eyebrow">PARTY PLANNER</p><h2>What are you celebrating?</h2><p>Put your event details and décor ideas into a brief you can save and share.</p></div>
+            <Planner />
+          </div>
+        </section>
       </main>
-    </div>
+      <footer className="footer"><div className="shell footer-inner" data-scroll-reveal><Brand /><a className="text-link" href="#top">Back to top ↑</a></div></footer>
+    </ScrollReveal>
   );
 }

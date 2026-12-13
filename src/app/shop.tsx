@@ -155,13 +155,17 @@ export default function Shop() {
         </div>
         {visible.length === 0 && <p role="status">No items match your search.</p>}
         <div className="shop-grid">
-          {visible.map(({ id, name, image, includes, price }) => <article className="service" data-scroll-reveal key={id}>
-            <div className="card-photo"><Image src={`/celebration/${image}.webp`} alt="" fill sizes="(max-width: 650px) 50vw, (max-width: 900px) 33vw, 25vw" /></div>
-            <div className="service-copy">
-              <h3>{name}</h3><p>{includes}</p>
-              <div className="shop-card-bottom"><strong>{currency.format(price)}</strong>{quantityControl(id, name)}</div>
+          {visible.map(({ id, name, image, includes, price }) => (
+            <div className="card-reveal" data-scroll-reveal="card" key={id}>
+              <article className="service">
+                <div className="card-photo"><Image src={`/celebration/${image}.webp`} alt="" fill sizes="(max-width: 650px) 50vw, (max-width: 900px) 33vw, 25vw" /></div>
+                <div className="service-copy">
+                  <h3>{name}</h3><p>{includes}</p>
+                  <div className="shop-card-bottom"><strong>{currency.format(price)}</strong>{quantityControl(id, name)}</div>
+                </div>
+              </article>
             </div>
-          </article>)}
+          ))}
         </div>
         {count > 0 && <div className="cart-dock"><button type="button" className="button" onClick={() => dialog.current?.showModal()}><span>{count} in cart · {currency.format(subtotal)}</span><span>View cart →</span></button></div>}
         <dialog className="shop-cart" ref={dialog} aria-labelledby="cart-heading">

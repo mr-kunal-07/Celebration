@@ -46,10 +46,14 @@ export default function Home() {
         <section className="shell section" id="supplies">
           <div className="section-heading" data-scroll-reveal><p className="eyebrow">DÉCOR DETAILS</p><h2>Make the setup your own</h2><p>Choose the colours, finishes and details for your occasion.</p></div>
           <div className="supply-grid">
-            {supplies.map((item) => <article className="supply" data-scroll-reveal key={item.title}>
-              <div className="card-photo"><Image src={`/celebration/${item.image}.webp`} alt="" fill sizes="(max-width: 760px) 48vw, 25vw" /></div>
-              <h3>{item.title}</h3><p>{item.description}</p>
-            </article>)}
+            {supplies.map((item) => (
+              <div className="card-reveal" data-scroll-reveal="card" key={item.title}>
+                <article className="supply">
+                  <div className="card-photo"><Image src={`/celebration/${item.image}.webp`} alt="" fill sizes="(max-width: 760px) 48vw, 25vw" /></div>
+                  <h3>{item.title}</h3><p>{item.description}</p>
+                </article>
+              </div>
+            ))}
           </div>
         </section>
         <section className="shell section" id="plan">
